@@ -1,0 +1,313 @@
+/* 
+  DX7 Museum 2.0
+  Aesthetics: Glassmorphism + Retro Futurism (CRT Monitors and DX7 Membrane Colors)
+*/
+:root {
+    --dx7-brown: #2e1f1a;
+    --dx7-green: #00dc82;
+    --dx7-lcd-bg: #4a5c4e;
+    --dx7-lcd-text: #1a1e1b;
+    --silver: #c0c0c0;
+    --white: #ffffff;
+    --glass-bg: rgba(46, 31, 26, 0.4);
+    --glass-border: rgba(0, 220, 130, 0.2);
+}
+
+/* CRT 扫描线叠加层效果 */
+.crt-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 6px 100%;
+    z-index: 9999;
+    opacity: 0.8;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* -- 顶部控制台导航（薄膜按键） -- */
+.membrane-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 2px solid var(--dx7-green);
+    margin-bottom: 30px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--dx7-green);
+    text-shadow: 0 0 10px rgba(0, 220, 130, 0.5);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.brand .brand-sub {
+    color: var(--silver);
+    font-weight: 300;
+    font-size: 1.2rem;
+    margin-left: 10px;
+}
+
+.lcd-screen {
+    margin-top: 10px;
+    background: var(--dx7-lcd-bg);
+    color: var(--dx7-lcd-text);
+    font-family: 'JetBrains Mono', monospace;
+    padding: 8px 12px;
+    border: 2px solid #5a6b5e;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+    display: inline-block;
+    min-width: 250px;
+}
+
+.membrane-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.m-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--silver);
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 90px;
+}
+
+.m-btn:hover {
+    background: rgba(0, 220, 130, 0.1);
+    border-color: var(--dx7-green);
+    color: var(--white);
+}
+
+.m-btn.active {
+    background: rgba(0, 220, 130, 0.2);
+    border-color: var(--dx7-green);
+    color: var(--dx7-green);
+    box-shadow: inset 0 0 10px rgba(0, 220, 130, 0.3);
+}
+
+.btn-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    opacity: 0.6;
+}
+
+.btn-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* -- 展厅内容区 -- */
+.exhibition-hall {
+    display: none;
+}
+
+.active-hall {
+    display: block;
+}
+
+.section-header {
+    margin-bottom: 30px;
+}
+
+.section-header h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+.section-header p {
+    color: var(--silver);
+    font-size: 1.1rem;
+}
+
+/* -- 玻璃组件基底 (Glassmorphism) -- */
+.glass-panel {
+    background: rgba(20, 15, 13, 0.6);
+    border: 1px solid rgba(80, 80, 80, 0.4);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.panel-header h3 {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--silver);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+}
+
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--dx7-green);
+    border-radius: 50%;
+    margin-right: 10px;
+    box-shadow: 0 0 8px var(--dx7-green);
+}
+
+.dot.alert {
+    background: #ff3366;
+    box-shadow: 0 0 8px #ff3366;
+}
+
+/* -- PDF Viewer & Simulator Layout -- */
+.lab-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 30px;
+}
+
+.pdf-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.control-btn {
+    background: transparent;
+    color: var(--dx7-green);
+    border: 1px solid var(--dx7-green);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.control-btn:hover {
+    background: var(--dx7-green);
+    color: var(--dx7-brown);
+}
+
+.power-btn {
+    border-color: #ff3366;
+    color: #ff3366;
+}
+
+.power-btn:hover {
+    background: #ff3366;
+    color: white;
+}
+
+.status-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--silver);
+}
+
+/* PDF Canvas 容器需要自适应并占满 */
+.pdf-canvas-container {
+    width: 100%;
+    height: 700px;
+    overflow-y: auto;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    background: #fff;
+    /* 论文需要白底 */
+    border-radius: 4px;
+    text-align: center;
+    padding-top: 20px;
+}
+
+#pdf-render-canvas {
+    max-width: 95%;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+/* FM Simulator */
+.side-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.oscilloscope-screen {
+    background: #000;
+    border-radius: 6px;
+    padding: 10px;
+    border: 2px solid #333;
+    margin-bottom: 20px;
+}
+
+#wave-canvas {
+    width: 100%;
+    height: 150px;
+    display: block;
+}
+
+.fm-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.control-group label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--silver);
+    display: block;
+    margin-bottom: 5px;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--dx7-green);
+}
+
+.retro-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--silver);
+}

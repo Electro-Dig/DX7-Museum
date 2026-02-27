@@ -13,6 +13,8 @@
         rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
     <link rel="stylesheet" href="hub.css">
+    <link rel="stylesheet" href="genesis.css">
+    <link rel="stylesheet" href="core-lab.css">
 </head>
 
 <body>
@@ -22,8 +24,9 @@
         <div class="topbar-logo">YAMAHA <span class="badge">DX7</span></div>
         <div class="topbar-nav">
             <a href="#stories">专题</a>
-            <a href="#explore">探索</a>
+            <a href="#core-lab">实验室</a>
             <a href="#sounds">聆听</a>
+            <a href="#explore">探索</a>
         </div>
     </nav>
 
@@ -83,34 +86,157 @@
         </div>
     </section>
 
-    <!-- ===== SECTION 2: The Story Begins ===== -->
-    <section class="hub-section hub-section-dark" id="stories">
-        <div class="hub-section-inner">
+    <!-- ===== SECTION 2: HALL OF GENESIS (History & Culture) ===== -->
+    <section class="genesis-section" id="stories">
+        <div class="genesis-crt"></div>
+        <div class="hub-section-inner"
+            style="max-width: 1200px; position:relative; z-index:2; margin: 0 auto; padding: 0 20px;">
             <div class="section-header reveal">
-                <p class="section-quote-intro">1967年，斯坦福大学实验室……</p>
-                <h2 class="section-headline">一个偶然的发现<br>改变了音乐的一切</h2>
+                <h2 class="section-eyebrow genesis-eyebrow">HALL OF GENESIS / 创世纪</h2>
+                <p class="genesis-subtitle">一段跨越太平洋的科技突围史</p>
             </div>
-            <div class="card-grid reveal reveal-delay-1">
-                <a href="stories/birth.html" class="story-card">
-                    <div class="card-cover">
-                        <img src="images/stanford-lab.png" alt="60年代斯坦福计算机实验室" class="card-visual">
+
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+
+                <!-- Node 1 -->
+                <div class="timeline-node left-node">
+                    <div class="node-dot"></div>
+                    <div class="node-line"></div>
+                    <div class="node-content">
+                        <div class="node-year">1967</div>
+                        <h3>偶然的非线性回音</h3>
+                        <p>在斯坦福大学人工智能实验室的黑夜中，John Chowning 在尝试用电脑模拟多普勒效应与深度颤音 (Vibrato) 时，意外将调制频率推到了音频范围（Audio Rate）。
+                        </p>
+                        <p>原本单调纯粹的正弦波，瞬间爆发出类似黄铜和神秘钟鸣的复杂泛音。一种全新的合成声音方法诞生了。</p>
+                        <span class="node-source">来自：John Chowning 访谈 (Hub Yamaha)</span>
                     </div>
-                    <div class="card-body">
-                        <div class="card-tag">Chapter 01</div>
-                        <div class="card-title">FM合成的诞生</div>
-                        <div class="card-desc">John Chowning 在斯坦福大学发现 FM 合成 → Yamaha 获得授权 → 10年商业化之路</div>
+                </div>
+
+                <!-- Node 2 -->
+                <div class="timeline-node right-node">
+                    <div class="node-dot"></div>
+                    <div class="node-line"></div>
+                    <div class="node-content">
+                        <div class="node-year">1973</div>
+                        <h3>傲慢与偏见</h3>
+                        <p>斯坦福大学技术授权办公室的 Niels Reimers 开始向全美的乐器大厂推销这项名为“声音合成”的数字技术。</p>
+                        <p>然而，无论是 Hammond、Wurlitzer，还是其他风琴巨头，保守的传统工程师们完全无法理解那些无聊的方程和打孔卡片。他们说：“声音是不可能被数字‘计算’出来的。”</p>
+                        <span class="node-source">来自：Priceonomics《改变音乐的算法》</span>
                     </div>
-                </a>
-                <a href="stories/revolution.html" class="story-card">
-                    <div class="card-cover">
-                        <img src="images/dx7-closeup.png" alt="DX7合成器特写" class="card-visual">
+                </div>
+
+                <!-- Node 3 -->
+                <div class="timeline-node left-node">
+                    <div class="node-dot"></div>
+                    <div class="node-line"></div>
+                    <div class="node-content">
+                        <div class="node-year">1974</div>
+                        <h3>十分钟的顿悟</h3>
+                        <p>跨洋而来的 雅马哈 (Yamaha) 年轻工程师 Kazukiyo Ishimura 造访了斯坦福。作为一家既制造摩托车也制造乐器的企业，雅马哈正在寻找打破模拟合成器天花板的机会。
+                        </p>
+                        <p>由于语言不通，整个交流过程充满了停顿。但仅仅用了十分钟，Ishimura 就彻底洞察了这个算法的恐怖潜力。雅马哈立刻签下了独家授权。</p>
+                        <span class="node-source">来自：Yamaha Corporate History</span>
                     </div>
-                    <div class="card-body">
-                        <div class="card-tag">Chapter 02</div>
-                        <div class="card-title">$1,995 的革命</div>
-                        <div class="card-desc">一台合成器如何以亲民的价格颠覆了整个音乐界，三年内卖出20万台</div>
+                </div>
+
+                <!-- Node 4 -->
+                <div class="timeline-node right-node">
+                    <div class="node-dot"></div>
+                    <div class="node-line"></div>
+                    <div class="node-content">
+                        <div class="node-year">1974 - 1982</div>
+                        <h3>硅片上的拓荒</h3>
+                        <p>将占据整间屋子的大型机阵驾，塞进一台舞台便携琴里，这几乎是天方夜谭。雅马哈投入了数以亿计的资金研发定制 LSI (大规模集成电路) 芯片。</p>
+                        <p>凭借精妙的对数(Logarithmic)引擎“谎骗”了乘法计算时间，技术团队推出了庞大沉重的原型机 GS1，甚至送给著名乐队 Toto 测试，一步步向最终产品逼近。</p>
+                        <span class="node-source">来自：Righto.com YM21280 芯片反编译分析</span>
                     </div>
-                </a>
+                </div>
+
+                <!-- Node 5 -->
+                <div class="timeline-node left-node">
+                    <div class="node-dot"></div>
+                    <div class="node-line"></div>
+                    <div class="node-content">
+                        <div class="node-year">1983</div>
+                        <h3>数字海啸，王者降临</h3>
+                        <p>一台有着深棕色冰冷金属外壳，和扁平绿色薄膜开关的乐器——DX7 终于以 1995 美元的颠覆性价格发售。</p>
+                        <p>当乐手按下琴键，听到那犹如冰川般清冽的 E. PIANO 音色时，统治了一个时代的罗兰(Roland)和穆格(Moog)模拟合成器黯然失色。整个 80
+                            年代流行音乐的冷艳基调，就此被这六块电路板定义。</p>
+                        <span class="node-source">来自：Megan Lavengood《八十年代音响美学》研究</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION: THE CORE LAB (Interactive) ===== -->
+    <section class="hub-section dx7-lab-section" id="core-lab" style="position:relative; overflow:hidden;">
+        <div class="crt-overlay"></div>
+        <div class="hub-section-inner" style="max-width: 1400px; padding: 20px;">
+            <div class="section-header reveal">
+                <p class="section-quote-intro">约翰·乔宁的非线性声音魔法……</p>
+                <h2 class="section-headline" style="color:var(--dx7-green); font-family:'JetBrains Mono', monospace;">
+                    THE CORE LAB<br>DECODING FM SYNTHESIS</h2>
+            </div>
+
+            <div class="lab-grid reveal reveal-delay-1">
+                <!-- 左侧：PDF 论文阅读器 -->
+                <div class="glass-panel pdf-viewer-panel">
+                    <div class="panel-header">
+                        <h3 style="color:#c0c0c0;"><span class="dot"></span> DOCUMENT: THE SYNTHESIS OF COMPLEX AUDIO
+                            SPECTRA</h3>
+                        <div class="pdf-controls">
+                            <button id="prev-page" class="control-btn">&lt; PREV</button>
+                            <span id="page-num" class="status-text">PAGE 1 / -</span>
+                            <button id="next-page" class="control-btn">NEXT &gt;</button>
+                        </div>
+                    </div>
+                    <div class="pdf-canvas-container">
+                        <canvas id="pdf-render-canvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- 右侧：FM 原理可视化交互与芯片解构 -->
+                <div class="side-panels">
+                    <div class="glass-panel fm-simulator">
+                        <div class="panel-header">
+                            <h3 style="color:#c0c0c0;"><span class="dot alert"></span> INTERACTIVE: FM OSCILLOSCOPE</h3>
+                            <button id="toggle-audio" class="control-btn power-btn">AUDIO: OFF</button>
+                        </div>
+                        <div class="oscilloscope-screen">
+                            <canvas id="wave-canvas"></canvas>
+                        </div>
+                        <div class="fm-controls">
+                            <div class="control-group">
+                                <label>CARRIER FREQ (<span id="CF-val">440</span> Hz)</label>
+                                <input type="range" id="CF-slider" min="50" max="1000" value="440">
+                            </div>
+                            <div class="control-group">
+                                <label>MODULATOR RATIO (<span id="CM-val">1.0</span>)</label>
+                                <input type="range" id="CM-slider" min="0.5" max="10" step="0.5" value="1">
+                            </div>
+                            <div class="control-group">
+                                <label>MODULATION INDEX (<span id="MI-val">0</span>)</label>
+                                <input type="range" id="MI-slider" min="0" max="10" step="0.1" value="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel text-panel">
+                        <h3 style="color:#c0c0c0;"><span class="dot"></span> ARCHIVE NOTES: YM21280 CHIP</h3>
+                        <p class="retro-text">
+                            Unlike modern computers with high-speed multipliers, the 1983 DX7 could not multiply signals
+                            in real-time. Instead, it used <strong>Logarithmic and Exponential ROMs</strong>.
+                        </p>
+                        <p class="retro-text">
+                            To apply an amplitude envelope (multiplication), the chip added the <em>logarithm</em> of
+                            the signal to the <em>logarithm</em> of the envelope, and converted it back using the
+                            2<sup>x</sup> ROM. A brilliant engineering hack that defined the cold, glassy sound of the
+                            80s.
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -233,6 +359,15 @@
 
     <script src="shared.js"></script>
     <script src="hub.js"></script>
+
+    <!-- PDF.js from CDN for Core Lab -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+    </script>
+    <!-- Scripts -->
+    <script src="genesis.js"></script>
+    <script src="core-lab.js"></script>
 </body>
 
 </html>
