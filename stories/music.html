@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DX7经典音乐 — DX7 Universe</title>
+    <meta name="description" content="使用Yamaha DX7合成器的经典歌曲收录，Spotify在线试听">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="story.css">
+    <style>
+        /* ====== MUSIC PAGE ENHANCED STYLES ====== */
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            padding: 32px 0;
+            margin: 0 auto 16px;
+            max-width: var(--wide-width);
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 6px;
+        }
+
+        /* Filter tabs */
+        .filter-bar {
+            max-width: var(--wide-width);
+            margin: 0 auto 32px;
+            padding: 0 var(--gutter);
+        }
+
+        .cat-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cat-tab {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            padding: 8px 20px;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .cat-tab.active,
+        .cat-tab:hover {
+            background: var(--accent-green-dim);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .cat-tab .tab-count {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 1px 7px;
+            border-radius: 10px;
+            margin-left: 6px;
+            font-size: 0.6rem;
+        }
+
+        .cat-tab.active .tab-count {
+            background: rgba(0, 255, 65, 0.2);
+        }
+
+        /* Search */
+        .search-wrap {
+            max-width: var(--wide-width);
+            margin: 0 auto 24px;
+            padding: 0 var(--gutter);
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 420px;
+            padding: 10px 20px 10px 44px;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: var(--bg-card);
+            color: var(--text-white);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 3px rgba(0, 255, 65, 0.08);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-dim);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--text-dim);
+        }
+
+        /* Music Tracks List */
+        .tracks-container {
+            max-width: var(--wide-width);
+            margin: 0 auto;
+            padding: 0 var(--gutter);
+        }
+
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        /* Individual Track Card */
+        .track-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            overflow: hidden;
+            transition: all 0.4s var(--ease-out-expo);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .track-card:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .track-card.expanded {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.08);
+        }
+
+        /* Card Header: Cover + Info */
+        .track-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+        }
+
+        .track-cover {
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .track-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .track-cover-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--accent-green);
+            opacity: 0.4;
+        }
+
+        .track-cover-fallback.cat-pop {
+            background: linear-gradient(135deg, #1a0a2e, #2d1040);
+        }
+
+        .track-cover-fallback.cat-film {
+            background: linear-gradient(135deg, #1a1000, #3a2000);
+        }
+
+        .track-cover-fallback.cat-electronic {
+            background: linear-gradient(135deg, #001a1a, #003838);
+        }
+
+        .track-cover-fallback.cat-rnb {
+            background: linear-gradient(135deg, #1a0a00, #4a1c10);
+        }
+
+        .track-cover-fallback.cat-asian {
+            background: linear-gradient(135deg, #0a1a0a, #0a300a);
+        }
+
+        /* Play overlay on cover */
+        .track-play-icon {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .track-card:hover .track-play-icon {
+            opacity: 1;
+        }
+
+        .track-play-icon svg {
+            width: 28px;
+            height: 28px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+        }
+
+        .track-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .track-title {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+        }
+
+        .track-artist {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .badge-year {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        .badge-patch {
+            font-family: var(--font-mono);
+            font-size: 0.55rem;
+            color: var(--accent-green);
+            background: var(--accent-green-dim);
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 150px;
+        }
+
+        .badge-cat {
+            font-size: 0.5rem;
+            padding: 2px 7px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: var(--font-mono);
+        }
+
+        .badge-cat.pop {
+            background: rgba(167, 139, 250, 0.15);
+            color: var(--accent-purple);
+        }
+
+        .badge-cat.film {
+            background: rgba(201, 168, 76, 0.15);
+            color: var(--accent-gold);
+        }
+
+        .badge-cat.electronic {
+            background: rgba(78, 205, 196, 0.15);
+            color: var(--accent-blue);
+        }
+
+        .badge-cat.rnb {
+            background: rgba(255, 107, 107, 0.15);
+            color: var(--accent-coral);
+        }
+
+        .badge-cat.asian {
+            background: rgba(0, 255, 65, 0.15);
+            color: var(--accent-green);
+        }
+
+        /* Expand Arrow */
+        .track-expand {
+            margin-left: auto;
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+            color: var(--text-dim);
+        }
+
+        .track-card:hover .track-expand {
+            color: var(--text-muted);
+        }
+
+        .track-card.expanded .track-expand {
+            transform: rotate(180deg);
+            color: var(--accent-green);
+        }
+
+        .track-expand svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Expandable Detail Section */
+        .track-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s var(--ease-out-expo), padding 0.3s;
+        }
+
+        .track-card.expanded .track-detail {
+            max-height: 500px;
+        }
+
+        .track-detail-inner {
+            padding: 0 16px 16px;
+        }
+
+        /* Spotify Embed */
+        .spotify-embed {
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            background: #121212;
+            min-height: 80px;
+        }
+
+        .spotify-embed iframe {
+            display: block;
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+        }
+
+        /* DX7 Detail Panel */
+        .dx7-info {
+            background: rgba(0, 255, 65, 0.03);
+            border: 1px solid rgba(0, 255, 65, 0.08);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .dx7-info-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .dx7-info-header svg {
+            width: 16px;
+            height: 16px;
+            color: var(--accent-green);
+        }
+
+        .dx7-info-header span {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-green);
+        }
+
+        .dx7-info-text {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.65;
+        }
+
+        .dx7-info-chart {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dx7-info-chart svg {
+            width: 12px;
+            height: 12px;
+            color: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-dim);
+        }
+
+        .empty-state .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tracks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar {
+                gap: 20px;
+                padding: 24px 16px;
+            }
+
+            .stat-num {
+                font-size: 1.8rem;
+            }
+
+            .track-cover {
+                width: 56px;
+                height: 56px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tracks-grid {
+                gap: 12px;
+            }
+
+            .track-header {
+                padding: 12px;
+                gap: 12px;
+            }
+        }
+
+        /* Loading shimmer */
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .cover-loading {
+            background: linear-gradient(90deg, var(--bg-surface) 25%, #222 50%, var(--bg-surface) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="topbar">
+        <a href="../index.html" class="topbar-back">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+            </svg>
+            返回首页
+        </a>
+        <div class="topbar-logo">YAMAHA <span class="badge">DX7</span></div>
+    </nav>
+
+    <section class="story-hero">
+        <div class="story-hero-bg">
+            <img src="../images/studio-80s.png" alt="80年代录音棚" class="hero-visual">
+        </div>
+        <div class="story-hero-overlay"></div>
+        <div class="story-hero-content">
+            <div class="story-hero-badge">The Music · DX7 Classic Tracks</div>
+            <h1 class="story-hero-title">DX7定义的<br>流行音乐</h1>
+            <p class="story-hero-subtitle">从 Take On Me 到 Running Up That Hill，精选经典DX7歌曲。<br>点击卡片展开Spotify试听和DX7使用详情。
+            </p>
+            <div class="scroll-cue"><span>向下浏览</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <article class="story-body">
+        <p class="lead reveal">到1986年，DX7对流行音乐的主导地位达到了顶峰。约40%的Billboard Hot
+            100冠军单曲中使用了DX7。以下是精选的DX7经典歌曲——每首都标注了具体使用的DX7音色、制作细节和历史影响。</p>
+    </article>
+
+    <!-- STATS -->
+    <div class="stats-bar reveal" id="statsBar">
+        <div class="stat-item">
+            <div class="stat-num" id="statTotal">0</div>
+            <div class="stat-label">收录歌曲</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num" id="statVerified">0</div>
+            <div class="stat-label">可试听</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num" id="statYears">1982–2014</div>
+            <div class="stat-label">跨越年代</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">#1</div>
+            <div class="stat-label">多首Billboard冠军</div>
+        </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-wrap reveal">
+        <div class="search-box" style="width:100%;max-width:420px;">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="搜索歌名、艺术家或DX7音色...">
+        </div>
+    </div>
+
+    <!-- CATEGORY TABS -->
+    <div class="filter-bar reveal">
+        <div class="cat-tabs" id="catTabs"></div>
+    </div>
+
+    <!-- TRACKS LIST -->
+    <div class="tracks-container">
+        <div class="tracks-grid reveal" id="tracksGrid"></div>
+    </div>
+
+    <a href="artists.html" class="next-story">
+        <div class="next-label">继续阅读</div>
+        <div class="next-title">传奇艺术家们</div>
+        <div class="next-arrow">→</div>
+    </a>
+
+    <footer class="site-footer">
+        <div class="footer-brand">YAMAHA <span>DX7</span> UNIVERSE</div>
+        <p>致敬改变音乐历史的传奇合成器 · 2026</p>
+    </footer>
+
+    <script src="../shared.js"></script>
+    <script>
+        // ====== DX7 MUSIC DATABASE ======
+        const musicData = [
+            {
+                id: 1, title: "Take On Me", artist: "A-ha", album: "Hunting High and Low", year: 1985, patch: "Bass 1 (INT15 Slap变体)", cat: "pop", sid: "2WfaOiMkCvy7F5fcp2zZ8L",
+                dx7: "标志性的弹跳贝斯线来自DX7 Bass 1预设。Magne Furuholmen在录音室中使用DX7演奏。",
+                chart: "Billboard Hot 100 #1 | 全球销量超千万"
+            },
+
+            {
+                id: 2, title: "What's Love Got to Do with It", artist: "Tina Turner", album: "Private Dancer", year: 1984, patch: "Caliope + Harmonica", cat: "pop", sid: "3Be7CLdHZpyzsVijme39cW",
+                dx7: "Terry Britten制作。DX7 HARMONICA预设创造标志性口琴声，Caliope音色提供合成器层。Grammy年度最佳唱片。",
+                chart: "Billboard Hot 100 #1 | Grammy年度最佳唱片"
+            },
+
+            {
+                id: 3, title: "Billie Jean", artist: "Michael Jackson", album: "Thriller", year: 1982, patch: "E.Piano 1 (INT11)", cat: "pop", sid: "5ChkMS8OtdzJeqyybCc9R5",
+                dx7: "Thriller专辑开启了DX7时代。后续现场和录音大量使用DX7 E.Piano替代Rhodes。",
+                chart: "Billboard Hot 100 #1 | 史上最成功的单曲之一"
+            },
+
+            {
+                id: 4, title: "When Doves Cry", artist: "Prince", album: "Purple Rain", year: 1984, patch: "Codto (自制) + Synth Brass", cat: "pop", sid: "5wYgc53ayonbzaDc0o3bAP",
+                dx7: "Prince使用自制'Codto'音色叠加DX7合成铜管。最著名特点是完全没有贝斯线。",
+                chart: "Billboard Hot 100 #1 | 1984年度冠军单曲"
+            },
+
+            {
+                id: 5, title: "Against All Odds", artist: "Phil Collins", album: "Against All Odds OST", year: 1984, patch: "E.Piano 1 (INT11)", cat: "film", sid: "63CHa6rmamv9OsehkRD8oz",
+                dx7: "DX7 E.Piano 1与真实钢琴混合，创造经典'L.A. Piano'质感。",
+                chart: "Billboard Hot 100 #1 | 奥斯卡最佳原创歌曲提名"
+            },
+
+            {
+                id: 6, title: "Africa", artist: "Toto", album: "Toto IV", year: 1982, patch: "Marimba (INT22) + E.Piano", cat: "pop", sid: "2374M0fQpWi3dLnB54qaLX",
+                dx7: "David Paich大量使用DX7 Marimba和键盘音色。前奏标志性打击乐声效来自多层DX7叠加。",
+                chart: "Billboard Hot 100 #1 | Spotify超20亿播放"
+            },
+
+            {
+                id: 7, title: "Sacrifice", artist: "Elton John", album: "Sleeping with the Past", year: 1989, patch: "E.Piano 1 (INT11)", cat: "pop", sid: "0e3yhVeNaTfKIWQRw9U9sY",
+                dx7: "DX7 E.Piano 1加Chorus后成为标志性前奏。Elton的80年代晚期作品大量使用DX7。",
+                chart: "UK Singles Chart #1 (Elton首支英国冠军)"
+            },
+
+            {
+                id: 8, title: "Saving All My Love for You", artist: "Whitney Houston", album: "Whitney Houston", year: 1985, patch: "E.Piano 1 (INT11)", cat: "pop", sid: "1lx8ddGT5wCD6W2xmLeRKG",
+                dx7: "DX7 E.Piano 1加Chorus是这首歌的核心声音。Whitney Houston首批No.1单曲之一。",
+                chart: "Billboard Hot 100 #1 | Grammy最佳女歌手"
+            },
+
+            {
+                id: 9, title: "Greatest Love of All", artist: "Whitney Houston", album: "Whitney Houston", year: 1986, patch: "E.Piano 1 (INT11)", cat: "pop", sid: "6yJxCltgtmGxIgKOS6ndnu",
+                dx7: "DX7 E.Piano 1的钢琴前奏几乎成为了INT11音色的代名词。",
+                chart: "Billboard Hot 100 #1"
+            },
+
+            {
+                id: 10, title: "The Best", artist: "Tina Turner", album: "Foreign Affair", year: 1989, patch: "Multiple DX7", cat: "pop", sid: "6pPWRBubXOBAHnjl5ZIujB",
+                dx7: "Dan Hartman制作，使用多种DX7音色层。流行/体育赛事永恒经典。",
+                chart: "UK #5 | 全球体育赛事永恒经典"
+            },
+
+            {
+                id: 11, title: "Who Wants to Live Forever", artist: "Queen", album: "A Kind of Magic", year: 1986, patch: "SYN-ORCH (Custom)", cat: "film", sid: "00QAndVDVfNqNWYdWAhEan",
+                dx7: "Brian May现场使用DX7演奏弦乐/管弦乐音色。Highlander电影插曲。",
+                chart: "Queen经典 | Spotify 1.5亿播放"
+            },
+
+            {
+                id: 12, title: "Danger Zone", artist: "Kenny Loggins", album: "Top Gun OST", year: 1986, patch: "Bass 1 Slap (INT15变体)", cat: "film", sid: "34x6hEJgGAOQvmlMql5Ige",
+                dx7: "Giorgio Moroder制作，DX7提供Slap Bass低音线和合成器层。",
+                chart: "Billboard Hot 100 #2 |《壮志凌云》原声"
+            },
+
+            {
+                id: 13, title: "Never Gonna Give You Up", artist: "Rick Astley", album: "Whenever You Need Somebody", year: 1987, patch: "DX7 Bass (INT15/16)", cat: "pop", sid: "4PTG3Z6ehGkBFwjybzWkR8",
+                dx7: "SAW制作，大量使用DX7 Bass和E.Piano。互联网Rickroll传奇。",
+                chart: "Billboard Hot 100 #1 | 互联网文化icon"
+            },
+
+            {
+                id: 14, title: "Smooth Criminal", artist: "Michael Jackson", album: "Bad", year: 1988, patch: "E.Piano + Funk Bass", cat: "rnb", sid: "2bCQHF9gdG5BNDVuEIEnNk",
+                dx7: "Quincy Jones和MJ使用DX7 funk bass和电钢琴。《Bad》专辑是DX7在R&B/Pop中的巅峰。",
+                chart: "Billboard Hot 100 #7 | Spotify超10亿播放"
+            },
+
+            {
+                id: 15, title: "Another Part of Me", artist: "Michael Jackson", album: "Bad", year: 1988, patch: "DX7 Bass (INT15/16)", cat: "rnb", sid: "21VCYxPZ8A2XpSNUyQCT3B",
+                dx7: "DX7 Bass预设驱动整首歌的节奏。典型的80年代晚期MJ出品的DX7贝斯线。",
+                chart: "Billboard Hot 100 #11"
+            },
+
+            {
+                id: 16, title: "Running Up That Hill", artist: "Kate Bush", album: "Hounds of Love", year: 1985, patch: "DX7 Synth Pad + FM Layers", cat: "electronic", sid: "75FEaRjZTKLhTrFGsfMUXR",
+                dx7: "Kate Bush使用多层DX7 Pad和合成器。因《怪奇物语》2022年全球重新走红。",
+                chart: "UK #3 (1985) | 2022年因Stranger Things重新全球登顶"
+            },
+
+            {
+                id: 17, title: "Bizarre Love Triangle", artist: "New Order", album: "Brotherhood", year: 1986, patch: "FM Synth Lead + Pad", cat: "electronic", sid: "28qfj544k6pDavkWkyzvWz",
+                dx7: "New Order是最具实验精神的DX7用户之一。标志性合成器Riff和铃铛般的Lead音色。",
+                chart: "UK Indie Chart #1 | Spotify 1.92亿播放"
+            },
+
+            {
+                id: 18, title: "True Faith", artist: "New Order", album: "Substance", year: 1987, patch: "FM Synth + DX7 Brass", cat: "electronic", sid: "4fpxnJGDWFxjGvLJOqPPt8",
+                dx7: "Stephen Hague制作，融合DX7合成器音色与采样。FM质感贯穿全曲。",
+                chart: "UK Singles Chart #4"
+            },
+
+            {
+                id: 19, title: "Chamber of Reflection", artist: "Mac DeMarco", album: "Salad Days", year: 2014, patch: "Yamaha DX7 (原始采样)", cat: "pop", sid: "7H7NyZ3G075GqPx2evsfeb",
+                dx7: "DX7在新世代的生命力。采样了Shigeo Sekito的Yamaha DX7音色。Lo-fi迷幻经典。",
+                chart: "Spotify累计4亿+播放 | 新一代DX7经典"
+            },
+
+            {
+                id: 20, title: "Broken Wings", artist: "Mr. Mister", album: "Welcome to the Real World", year: 1985, patch: "E.Piano + DX7 Pad", cat: "pop", sid: "1MP2aXPjtNOKh6n1cAc25H",
+                dx7: "Steve George大量使用DX7。E.Piano和Pad音色是核心声音元素。",
+                chart: "Billboard Hot 100 #1"
+            },
+
+            {
+                id: 21, title: "(I'll Never Be) Maria Magdalena", artist: "Sandra", album: "The Long Play", year: 1985, patch: "DX7 Bass (INT15) + Synth", cat: "electronic", sid: "7LNP6YNYDeMgBeG4JBfAdq",
+                dx7: "Michael Cretu制作。DX7弹跳Bass和合成器层定义了Italo-disco经典。",
+                chart: "欧洲多国冠军 | 德语区超级金曲"
+            },
+
+            {
+                id: 22, title: "You Spin Me Round", artist: "Dead or Alive", album: "Youthquake", year: 1985, patch: "DX7 Bass (INT15)", cat: "electronic", sid: "1ChulFMnwxoD74Me8eX2TU",
+                dx7: "SAW制作。DX7 Bass 1预设驱动全曲弹跳贝斯线。Hi-NRG经典。",
+                chart: "UK Singles Chart #1"
+            },
+
+            {
+                id: 23, title: "La Isla Bonita", artist: "Madonna", album: "True Blue", year: 1987, patch: "Marimba (INT22) + Bass", cat: "pop", sid: "0NJdtoQ3RX5ckBjJlNXhlP",
+                dx7: "DX7 Marimba音色叠加拉丁风情前奏。Patrick Leonard制作。",
+                chart: "全球多国冠军"
+            },
+
+            {
+                id: 24, title: "Live to Tell", artist: "Madonna", album: "True Blue", year: 1986, patch: "E.Piano 1 (INT11) + Pad", cat: "pop", sid: "6l46wjsV1bY2qpwuHj7zV5",
+                dx7: "Patrick Leonard合写制作。DX7 E.Piano构成温暖忧郁底色。电影《At Close Range》主题曲。",
+                chart: "Billboard Hot 100 #1"
+            },
+
+            {
+                id: 25, title: "Ghostbusters", artist: "Ray Parker Jr.", album: "Ghostbusters OST", year: 1984, patch: "DX7 Bass + Synth", cat: "film", sid: "3m0y8qLoznUYi73SUBP8GI",
+                dx7: "使用了DX7合成器层和贝斯音色。80年代电影主题曲典范。",
+                chart: "Billboard Hot 100 #1"
+            },
+
+            {
+                id: 26, title: "The Final Countdown", artist: "Europe", album: "The Final Countdown", year: 1986, patch: "Synth Brass (INT01/02)", cat: "pop", sid: "",
+                dx7: "音乐史上最知名的合成器Riff之一。DX7 Synth Brass是核心层（与Korg Polysix叠加）。",
+                chart: "全球销量超1500万 | 25个国家夺冠"
+            },
+
+            {
+                id: 27, title: "Take My Breath Away", artist: "Berlin", album: "Top Gun OST", year: 1986, patch: "Bass 2 (INT16 Fretless)", cat: "film", sid: "",
+                dx7: "Giorgio Moroder制作。INT16 Bass 2预设模拟无品贝斯。",
+                chart: "Billboard Hot 100 #1 | 奥斯卡最佳原创歌曲"
+            },
+
+            {
+                id: 28, title: "Twin Peaks Theme (Falling)", artist: "Angelo Badalamenti", album: "Twin Peaks OST", year: 1990, patch: "E.Piano 1 (INT11)", cat: "film", sid: "",
+                dx7: "DX7 E.Piano 1加Chorus创造了神秘莫测的主题曲。David Lynch标志性配乐。",
+                chart: "Billboard Hot 100 #22 | 90年代最具影响力电视配乐"
+            },
+
+            {
+                id: 29, title: "Self Control", artist: "Laura Branigan", album: "Self Control", year: 1984, patch: "TUB ERUPT (ROM3A-27)", cat: "electronic", sid: "",
+                dx7: "ROM3A-27 TUB ERUPT音色作为标志性铃铛声。Italo-disco/Synth-pop经典。",
+                chart: "Billboard Hot 100 #4"
+            },
+
+            {
+                id: 30, title: "An Ending (Ascent)", artist: "Brian Eno", album: "Apollo", year: 1983, patch: "DX7 Ambient Pad (Custom)", cat: "electronic", sid: "",
+                dx7: "Brian Eno是DX7早期探索者，展示了FM合成在Ambient领域的巨大潜力。环境音乐里程碑。",
+                chart: "环境音乐经典 | 电影/纪录片常用配乐"
+            },
+
+            {
+                id: 31, title: "Smalltown Boy", artist: "Bronski Beat", album: "The Age of Consent", year: 1984, patch: "FM Synth Pad + Bass", cat: "electronic", sid: "",
+                dx7: "Steve Bronski使用DX7创造标志性合成Pad和贝斯线。Hi-NRG/Synth-pop经典。",
+                chart: "UK Singles Chart #3"
+            },
+
+            {
+                id: 32, title: "Hungry Eyes", artist: "Eric Carmen", album: "Dirty Dancing OST", year: 1987, patch: "Tubular Bells (INT26)", cat: "film", sid: "",
+                dx7: "DX7 Tubular Bells和E.Piano提供关键音色层。Dirty Dancing原声大碟经典。",
+                chart: "Billboard Hot 100 #4"
+            },
+
+            {
+                id: 33, title: "Control", artist: "Janet Jackson", album: "Control", year: 1986, patch: "DX7 Bass + Synth Brass", cat: "rnb", sid: "",
+                dx7: "Jimmy Jam & Terry Lewis使用DX7 Bass和Brass定义Janet新方向。80年代DX7在R&B的代表作。",
+                chart: "Billboard Hot 100 #5 | 5×白金唱片"
+            },
+
+            {
+                id: 34, title: "Part-Time Lover", artist: "Stevie Wonder", album: "In Square Circle", year: 1985, patch: "DX7 Bass + Synth", cat: "rnb", sid: "",
+                dx7: "Stevie Wonder自演自制。首支同时登上Billboard四榜冠军的歌曲。",
+                chart: "Billboard Hot 100 #1 | 四榜同时夺冠"
+            },
+
+            {
+                id: 35, title: "Nightshift", artist: "Commodores", album: "Nightshift", year: 1985, patch: "Bass 2 (INT16 Fretless)", cat: "rnb", sid: "",
+                dx7: "与Berlin 'Take My Breath Away'使用相同的DX7 INT16 Bass 2无品贝斯音色。",
+                chart: "Billboard Hot 100 #3 | Grammy最佳R&B"
+            },
+
+            {
+                id: 36, title: "Voyage Voyage", artist: "Desireless", album: "François", year: 1986, patch: "DX7 Bass + FM Synth", cat: "electronic", sid: "",
+                dx7: "DX7 Bass 1和合成器层驱动法国电子流行经典。",
+                chart: "多国冠军 | Spotify 2.89亿播放 | 法语歌全球传播典范"
+            },
+
+            {
+                id: 37, title: "失恋阵线联盟", artist: "草蜢", album: "失恋阵线联盟", year: 1990, patch: "DX7 Bass + E.Piano", cat: "asian", sid: "",
+                dx7: "DX7时代华语/粤语流行代表作。编曲大量使用DX7 Bass和E.Piano。",
+                chart: "华语流行金曲 | 草蜢代表作"
+            },
+
+            {
+                id: 38, title: "恋におちて -Fall in Love-", artist: "小林明子", album: "GREY", year: 1985, patch: "E.Piano 1 (INT11)", cat: "asian", sid: "",
+                dx7: "DX7 E.Piano 1在J-Pop中的代表作。完美展示DX7在抒情歌中的应用。",
+                chart: "Oricon #1 | 日本80年代代表性歌曲"
+            },
+
+            {
+                id: 39, title: "The Celts", artist: "Enya", album: "Enya (The Celts)", year: 1986, patch: "TUB BELLS (INT26)", cat: "electronic", sid: "",
+                dx7: "前奏ROM1A-26 TUB BELLS音色。Enya将DX7铃铛声与多层人声融合，开创新世纪音乐。",
+                chart: "BBC纪录片《The Celts》主题曲"
+            },
+
+            {
+                id: 40, title: "Dreams", artist: "Van Halen", album: "5150", year: 1986, patch: "DX7 String Pad", cat: "pop", sid: "",
+                dx7: "Eddie Van Halen使用DX7 String Pad增添宏大合成弦乐层。",
+                chart: "Billboard Hot 100 #22"
+            },
+        ];
+
+        // ====== CATEGORY CONFIG ======
+        const catConfig = {
+            all: { label: '全部', icon: '🎵' },
+            pop: { label: '流行/摇滚', icon: '🎤' },
+            film: { label: '影视配乐', icon: '🎬' },
+            electronic: { label: '电子/合成', icon: '🔊' },
+            rnb: { label: 'R&B/舞曲', icon: '💃' },
+            asian: { label: '亚洲流行', icon: '🌏' }
+        };
+
+        // ====== STATE ======
+        let currentCat = 'all';
+        let searchTerm = '';
+        let expandedId = null;
+        const coverCache = {};
+
+        // ====== RENDER TABS ======
+        function renderTabs() {
+            const container = document.getElementById('catTabs');
+            const counts = { all: musicData.length };
+            musicData.forEach(t => { counts[t.cat] = (counts[t.cat] || 0) + 1; });
+
+            container.innerHTML = Object.entries(catConfig).map(([key, cfg]) => `
+                <button class="cat-tab ${key === currentCat ? 'active' : ''}" data-cat="${key}">
+                    ${cfg.icon} ${cfg.label}<span class="tab-count">${counts[key] || 0}</span>
+                </button>
+            `).join('');
+
+            container.querySelectorAll('.cat-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentCat = btn.dataset.cat;
+                    renderTabs();
+                    renderTracks();
+                });
+            });
+        }
+
+        // ====== FILTER & SEARCH ======
+        function getFilteredData() {
+            let data = musicData;
+            if (currentCat !== 'all') {
+                data = data.filter(t => t.cat === currentCat);
+            }
+            if (searchTerm) {
+                const q = searchTerm.toLowerCase();
+                data = data.filter(t =>
+                    t.title.toLowerCase().includes(q) ||
+                    t.artist.toLowerCase().includes(q) ||
+                    t.patch.toLowerCase().includes(q) ||
+                    (t.dx7 && t.dx7.toLowerCase().includes(q))
+                );
+            }
+            return data;
+        }
+
+        // ====== FETCH COVER FROM SPOTIFY ======
+        async function fetchCover(sid, imgEl) {
+            if (!sid) return;
+            if (coverCache[sid]) {
+                imgEl.src = coverCache[sid];
+                imgEl.style.display = 'block';
+                imgEl.previousElementSibling && (imgEl.previousElementSibling.style.display = 'none');
+                return;
+            }
+            try {
+                const res = await fetch(`https://open.spotify.com/oembed?url=https://open.spotify.com/track/${sid}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.thumbnail_url) {
+                        coverCache[sid] = data.thumbnail_url;
+                        imgEl.src = data.thumbnail_url;
+                        imgEl.style.display = 'block';
+                        imgEl.previousElementSibling && (imgEl.previousElementSibling.style.display = 'none');
+                    }
+                }
+            } catch (e) { /* silently fail */ }
+        }
+
+        // ====== RENDER TRACKS ======
+        function renderTracks() {
+            const grid = document.getElementById('tracksGrid');
+            const data = getFilteredData();
+
+            if (data.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column:1/-1">
+                        <div class="empty-icon">🔍</div>
+                        <p>没有找到匹配的歌曲</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = data.map(t => {
+                const hasSid = t.sid && t.sid.length > 5;
+                const isExpanded = expandedId === t.id;
+
+                return `
+                <div class="track-card ${isExpanded ? 'expanded' : ''}" data-id="${t.id}" onclick="toggleCard(${t.id})">
+                    <div class="track-header">
+                        <div class="track-cover">
+                            <div class="track-cover-fallback cat-${t.cat} ${hasSid ? 'cover-loading' : ''}">${String(t.id).padStart(2, '0')}</div>
+                            <img data-sid="${hasSid ? t.sid : ''}" alt="${t.title}" style="display:none;position:absolute;inset:0;">
+                            ${hasSid ? `<div class="track-play-icon">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1DB954"/><polygon points="9,7 9,17 18,12" fill="white"/></svg>
+                            </div>` : ''}
+                        </div>
+                        <div class="track-meta">
+                            <div class="track-title" title="${t.title}">${t.title}</div>
+                            <div class="track-artist">${t.artist}</div>
+                            <div class="track-badges">
+                                <span class="badge-year">${t.year}</span>
+                                <span class="badge-patch">${t.patch}</span>
+                            </div>
+                        </div>
+                        <div class="track-expand">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="track-detail">
+                        <div class="track-detail-inner">
+                            ${hasSid ? `
+                            <div class="spotify-embed">
+                                <iframe src="${isExpanded ? `https://open.spotify.com/embed/track/${t.sid}?utm_source=generator&theme=0` : ''}"
+                                    height="80" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                                    style="border-radius:12px;"></iframe>
+                            </div>` : ''}
+                            <div class="dx7-info">
+                                <div class="dx7-info-header">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/>
+                                    </svg>
+                                    <span>DX7 使用详情</span>
+                                </div>
+                                <div class="dx7-info-text">${t.dx7}</div>
+                                ${t.chart ? `
+                                <div class="dx7-info-chart">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                    </svg>
+                                    ${t.chart}
+                                </div>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            // Load covers asynchronously
+            requestAnimationFrame(() => {
+                grid.querySelectorAll('img[data-sid]').forEach(img => {
+                    if (img.dataset.sid) fetchCover(img.dataset.sid, img);
+                });
+            });
+        }
+
+        // ====== TOGGLE CARD ======
+        function toggleCard(id) {
+            const wasExpanded = expandedId === id;
+            expandedId = wasExpanded ? null : id;
+            renderTracks();
+
+            // Scroll expanded card into view
+            if (!wasExpanded) {
+                setTimeout(() => {
+                    const card = document.querySelector(`.track-card[data-id="${id}"]`);
+                    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+
+        // ====== SEARCH ======
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchTerm = e.target.value.trim();
+            expandedId = null;
+            renderTracks();
+        });
+
+        // ====== STATS ======
+        function updateStats() {
+            const total = musicData.length;
+            const verified = musicData.filter(t => t.sid && t.sid.length > 5).length;
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statVerified').textContent = verified;
+        }
+
+        // ====== INIT ======
+        renderTabs();
+        renderTracks();
+        updateStats();
+    </script>
+</body>
+
+</html>

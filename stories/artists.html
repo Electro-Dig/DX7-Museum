@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传奇艺术家们 DX7 Universe</title>
+    <meta name="description" content="从Brian Eno到Michael Jackson，那些将DX7推上巅峰的音乐先锋">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="story.css">
+</head>
+
+<body>
+    <nav class="topbar">
+        <a href="../index.html" class="topbar-back">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+            </svg>
+            返回首页
+        </a>
+        <div class="topbar-logo">YAMAHA <span class="badge">DX7</span></div>
+        <button class="theme-switcher" id="themeSwitcher"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg></button>
+    </nav>
+
+    <section class="story-hero">
+        <div class="story-hero-bg">
+            <img src="../images/studio-80s.png" alt="80年代录音棚" class="hero-visual">
+        </div>
+        <div class="story-hero-overlay"></div>
+        <div class="story-hero-content">
+            <div class="story-hero-badge">The Artists · Legends</div>
+            <h1 class="story-hero-title">传奇艺术家们</h1>
+            <p class="story-hero-subtitle">从电子音乐先驱到流行巨星，他们用DX7创造了不朽的音乐。</p>
+            <div class="scroll-cue"><span>向下阅读</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <article class="story-body">
+        <p class="lead reveal">DX7不仅是一台合成器，它是80年代音乐的基础设施。从Michael Jackson到Brian Eno，从A-ha到Prince，几乎每一位顶级音乐人都在使用它。</p>
+
+        <h2 class="reveal">电子音乐先驱</h2>
+
+        <h3 class="reveal">Brian Eno：DX7编程大师</h3>
+        <p class="reveal">Brian Eno可能是DX7最深入的编程用户之一。他<strong>曾同时拥有多台DX7</strong>，在Keyboard杂志上分享自己的FM编程方法。Apollo:
+            Atmospheres & Soundtracks（1983）全面运用DX7氛围音色。他为U2、Coldplay的制作中也大量使用DX7。</p>
+
+        <h3 class="reveal">坂本龍一：东方FM先锋</h3>
+        <p class="reveal">日本电子音乐先驱，DX7最早的专业用户之一。《音楽図鑑》（1984）全面使用DX7。他的电影配乐（如《末代皇帝》《圣诞快乐，劳伦斯先生》）中也使用DX7和其衍生品。</p>
+
+        <h2 class="reveal">流行巨星</h2>
+
+        <h3 class="reveal">Michael Jackson</h3>
+        <p class="reveal">Billie Jean中E.Piano音色构建了歌曲的和声框架。Smooth Criminal、Another Part of Me同样大量使用DX7。制作人Quincy
+            Jones的录音室中DX7是标配。</p>
+
+        <h3 class="reveal">Prince</h3>
+        <p class="reveal">When Doves Cry（1984）中多台DX7叠加。Purple Rain专辑中的大量合成器音色来自DX7。Prince的家庭录音室Paisley Park早期大量使用DX7。
+        </p>
+
+        <h3 class="reveal">Whitney Houston</h3>
+        <p class="reveal">Greatest Love of All中DX7的E.Piano定义了Whitney Houston抒情歌曲的声音标志。她的制作人经常依赖DX7的预设来构建抒情歌曲的氛围。</p>
+
+        <h3 class="reveal">A-ha</h3>
+        <p class="reveal">Take On Me中那个弹跳八度贝斯线来自DX7的Bass 1预设加Chorus效果器，至今仍是80年代最具辨识度的声音之一。</p>
+    </article>
+
+    <div class="story-wide">
+        <div class="artist-grid reveal" id="artistGrid"></div>
+    </div>
+
+    <article class="story-body">
+        <h2 class="reveal">幕后制作</h2>
+
+        <h3 class="reveal">Stock Aitken Waterman (SAW)</h3>
+        <p class="reveal">80年代末英国流行音乐的最大厂牌。DX7 Bass是他们的标志音色。制作了Kylie Minogue, Rick Astley, Jason Donovan等无数热门歌曲。Rick
+            Astley的Never Gonna Give You Up（1987）正是由DX7 Bass驱动。</p>
+
+        <h3 class="reveal">Jimmy Jam & Terry Lewis</h3>
+        <p class="reveal">Janet Jackson的制作核心。Control专辑（1986）深度使用DX7。他们将DX7与鼓机LinnDrum/TR-808结合，创造了Minneapolis Sound。</p>
+    </article>
+
+    <a href="cinema.html" class="next-story">
+        <div class="next-label">继续阅读</div>
+        <div class="next-title">影视配乐中的DX7</div>
+        <div class="next-arrow">→</div>
+    </a>
+
+    <footer class="site-footer">
+        <div class="footer-brand">YAMAHA <span>DX7</span> UNIVERSE</div>
+        <p>致敬改变音乐历史的传奇合成器 · 2026</p>
+    </footer>
+
+    <script src="../shared.js"></script>
+    <script>
+        const artists = [
+            { name: "Brian Eno", init: "BE", desc: "DX7编程大师。曾同时拥有7台DX7，Apollo专辑全面运用DX7氛围音色", songs: "Apollo · U2 · Coldplay制作", bg: "#1a1a2e" },
+            { name: "坂本龍一", init: "RS", desc: "日本电子音乐先驱，DX7最早的专业用户之一", songs: "音楽図鑑 · Merry Christmas Mr. Lawrence", bg: "#1a2020" },
+            { name: "Michael Jackson", init: "MJ", desc: "流行之王在Thriller和Bad专辑中广泛使用DX7", songs: "Billie Jean · Smooth Criminal", bg: "#201a20" },
+            { name: "Prince", init: "P", desc: "Purple Rain专辑中使用DX7，对声音的创新探索完美契合FM音色", songs: "When Doves Cry · Purple Rain", bg: "#201020" },
+            { name: "Whitney Houston", init: "WH", desc: "DX7的E.Piano定义了Whitney抒情歌曲的声音。", songs: "Greatest Love of All", bg: "#10101a" },
+            { name: "Tina Turner", init: "TT", desc: "What's Love Got to Do With It中的笛声来自Caliope预设", songs: "What's Love Got to Do With It", bg: "#1a1510" },
+            { name: "A-ha", init: "AH", desc: "Take On Me弹跳贝斯线来自Bass 1预设+Chorus效果器", songs: "Take On Me", bg: "#101520" },
+            { name: "Toro y Moi", init: "TM", desc: "证明DX7远未过时（2017年Boo Boo大量使用DX7）", songs: "Boo Boo (2017)", bg: "#151520" },
+            { name: "Queen (Brian May)", init: "BM", desc: "Brian May选择DX7的SYN-ORCH实现管弦乐开篇", songs: "Who Wants to Live Forever", bg: "#1a1a10" }
+        ];
+        const grid = document.getElementById('artistGrid');
+        grid.innerHTML = artists.map(a => `
+      <div class="artist-card">
+        <div class="artist-header" style="background:linear-gradient(135deg, ${a.bg}, #111)">
+          <span class="artist-initial">${a.init}</span>
+        </div>
+        <div class="artist-body">
+          <div class="artist-name">${a.name}</div>
+          <div class="artist-desc">${a.desc}</div>
+          <div class="artist-songs">${a.songs}</div>
+        </div>
+      </div>
+    `).join('');
+    </script>
+</body>
+
+</html>

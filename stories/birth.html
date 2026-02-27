@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FM合成的诞生 — DX7 Universe</title>
+    <meta name="description" content="从斯坦福大学实验室到YAMAHA工厂：FM合成技术如何从一个偶然发现变成改变音乐的革命">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="story.css">
+</head>
+
+<body>
+
+    <!-- Topbar -->
+    <nav class="topbar">
+        <a href="../index.html" class="topbar-back">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+            </svg>
+            返回首页
+        </a>
+        <div class="topbar-logo">YAMAHA <span class="badge">DX7</span></div>
+        <button class="theme-switcher" id="themeSwitcher"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg></button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="story-hero">
+        <div class="story-hero-bg">
+            <img src="../images/stanford-lab.png" alt="60年代斯坦福大学计算机实验室" class="hero-visual">
+        </div>
+        <div class="story-hero-overlay"></div>
+        <div class="story-hero-content">
+            <div class="story-hero-badge">Chapter 01 · 1967-1983</div>
+            <h1 class="story-hero-title">FM合成的诞生</h1>
+            <p class="story-hero-subtitle">一位斯坦福大学教授的音乐实验，意外发现了能用数学公式创造声音的全新方法。这个发现，将在16年后彻底改变音乐世界。</p>
+            <div class="scroll-cue">
+                <span>向下阅读</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORY BODY -->
+    <article class="story-body">
+
+        <p class="lead reveal">1967年的一个深夜，斯坦福大学的人工智能实验室里，一位名为<strong>John Chowning</strong>
+            的年轻教授正在用计算机研究声音的空间定位。当他试图快速振荡一个音调的频率时，他意外听到了……一种全新的声音。</p>
+
+        <p class="reveal">那个声音不是噪音，也不是简单的哔哔声。它是丰富的、泛音层叠的、充满金属光泽的 —— 就像铃铛或管钟。Chowning 立刻意识到，他发现了一种全新的声音合成方法。</p>
+
+        <div class="quote reveal">
+            <p>"当我第一次听到那个声音的时候，我知道这不仅仅是一个有趣的效果 —— 这是一种全新的合成方法。"</p>
+            <div class="quote-author">— John Chowning, 2009年采访</div>
+        </div>
+
+        <h2 class="reveal">频率调制：用数学创造声音</h2>
+
+        <p class="reveal">Chowning 发现的原理在数学上非常优雅：用一个正弦波（调制器）去改变另一个正弦波（载波）的频率。当调制速度足够快时（达到音频范围（超过20Hz）），
+            会产生全新的泛音结构，创造出前所未有的复杂音色。</p>
+
+        <p class="reveal">这就是<strong>频率调制（FM）合成</strong>。与减法合成（从丰富的波形中削减频率）不同，FM合成是"加法"式的，它从简单的正弦波出发，通过调制叠加出复杂的声音。
+        </p>
+
+    </article>
+
+    <!-- FULL WIDTH VISUAL -->
+    <div class="full-image reveal">
+        <img src="../images/fm-waves.png" alt="FM合成波形可视化" class="image-visual" style="height:50vh;">
+        <div class="image-caption">FM合成的核心：用一个正弦波调制另一个正弦波的频率，产生复杂的泛音结构</div>
+    </div>
+
+    <article class="story-body">
+
+        <h2 class="reveal">斯坦福与Yamaha的历史性合作</h2>
+
+        <p class="reveal">1973年，Chowning的论文《The Synthesis of Complex Audio Spectra by Means of Frequency
+            Modulation》发表。这篇开创性的论文引起了日本乐器巨头<strong>Yamaha</strong> 的注意。</p>
+
+        <p class="reveal">Yamaha 从斯坦福大学获得了FM合成技术的独家授权。然而，从理论到商业产品，这条路比任何人想象的都要漫长。</p>
+
+        <div class="stat-bar reveal">
+            <div class="stat-item">
+                <div class="stat-value">1967</div>
+                <div class="stat-label">Chowning发现FM</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">1973</div>
+                <div class="stat-label">Yamaha获得授权</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">1981</div>
+                <div class="stat-label">GS-1 问世 ($16K)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">1983</div>
+                <div class="stat-label">DX7 震撼发布</div>
+            </div>
+        </div>
+
+        <h2 class="reveal">十年磨一剑</h2>
+
+        <p class="reveal">1973年获得授权到1983年DX7发布，Yamaha的工程师团队经历了整整十年的艰苦研发。挑战在于：如何将需要大型计算机才能实时运算的FM算法，压缩到一块可以量产的芯片上。</p>
+
+        <p class="reveal">1981年，Yamaha推出了第一台FM合成键盘
+            <strong>GS-1</strong>。这台机器售价高达 $16,000，只有顶级录音室才能负担。但它证明了一件事：FM合成可以创造出令人惊叹的声音。
+        </p>
+
+    </article>
+
+    <!-- IMAGE-TEXT PAIR -->
+    <div class="image-text-pair reveal">
+        <div class="pair-image">
+            <div class="image-visual visual-gradient pattern-dots"
+                style="background: linear-gradient(135deg, #1a1000 0%, #2a1800 50%, #3a2200 100%);display:flex;align-items:center;justify-content:center;">
+                <div style="text-align:center;">
+                    <div style="font-size:3rem;margin-bottom:12px;opacity:0.3;">🎹</div>
+                    <div
+                        style="font-family:var(--font-mono);color:var(--accent-gold);font-size:0.8rem;letter-spacing:2px;">
+                        YAMAHA GS-1 · 1981</div>
+                    <div
+                        style="font-family:var(--font-display);color:var(--text-white);font-size:1.8rem;font-weight:800;margin-top:8px;opacity:0.5;">
+                        $16,000</div>
+                </div>
+            </div>
+        </div>
+        <div class="pair-text">
+            <h3>GS-1：昂贵的先驱</h3>
+            <p>GS-1 体积庞大、价格高昂，但它的声音让所有听到的人都为之震撼。它证明了FM合成一旦被"驯服"，将拥有颠覆性的潜力。</p>
+            <p>Yamaha的目标很明确：将$16,000的技术，压缩到 $2,000的价格。这个看似不可能的任务，促使他们开发了专用的FM芯片组。</p>
+        </div>
+    </div>
+
+    <article class="story-body">
+
+        <h2 class="reveal">关键突破：定制芯片</h2>
+
+        <p class="reveal">转折点来自Yamaha半导体部门的一项突破。工程师们成功将FM合成的全部运算逻辑集成到两块定制芯片中：<br><strong>YM21280 (OPS)</strong>
+            用于音调生成，<strong>YM21290 (EGS)</strong> 用于包络控制。</p>
+
+        <p class="reveal">这两块芯片使得DX7能够以前所未有的低成本实现复杂的FM合成：6个操作员、32种算法、16复音。更重要的是，它们体积足够小，可以装进一个便携式键盘中。</p>
+
+        <div class="quote reveal">
+            <p>"我们不仅仅是在制造一台乐器。我们在将一个大型计算机的能力，装进一个键盘手可以带上舞台的设备中。"</p>
+            <div class="quote-author">?Yamaha DX7 开发团队</div>
+        </div>
+
+        <h2 class="reveal">1983年夏：NAMM展上的震</h2>
+
+        <p class="reveal">1983年夏季的NAMM（全美音乐商人大会）展上，Yamaha揭开了DX7的面纱。价格标签上写着：<strong>$1,995</strong>。</p>
+
+        <p class="reveal">整个展厅为之沸腾。这个价格比同类模拟合成器还要便宜，却能提供完全不同的、前所未有的声音。仅NAMM展期间，Yamaha就收到了超过数万份订单。DX7的首年生产量达到了惊人的15万台。
+        </p>
+
+        <p class="reveal">FM合成 ?这个诞生于斯坦福大学实验室的数学发现 ?终于在 16 年后，以DX7的形式深度走入了每一间录音室、每一个舞台、每一张流行唱片。</p>
+
+        <p class="reveal">一个新的时代开始了。</p>
+
+    </article>
+
+    <!-- NEXT STORY -->
+    <a href="revolution.html" class="next-story">
+        <div class="next-label">继续阅读</div>
+        <div class="next-title">$1,995 的革命</div>
+        <div class="next-arrow">→</div>
+    </a>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-brand">YAMAHA <span>DX7</span> UNIVERSE</div>
+        <p>致敬改变音乐历史的传奇合成器 · 2026</p>
+    </footer>
+
+    <script src="../shared.js"></script>
+</body>
+
+</html>

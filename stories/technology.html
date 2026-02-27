@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FM合成的技术奥秘 — DX7 Universe</title>
+    <meta name="description" content="深入理解DX7的FM合成引擎：6个操作员、32种算法、载波与调制、包络发生器">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="story.css">
+</head>
+
+<body>
+    <nav class="topbar">
+        <a href="../index.html" class="topbar-back">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+            </svg>
+            返回首页
+        </a>
+        <div class="topbar-logo">YAMAHA <span class="badge">DX7</span></div>
+        <button class="theme-switcher" id="themeSwitcher"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg></button>
+    </nav>
+
+    <section class="story-hero">
+        <div class="story-hero-bg">
+            <img src="../images/fm-waves.png" alt="FM合成波形" class="hero-visual">
+        </div>
+        <div class="story-hero-overlay"></div>
+        <div class="story-hero-content">
+            <div class="story-hero-badge">Technology · Deep Dive</div>
+            <h1 class="story-hero-title">FM合成的<br>技术奥秘</h1>
+            <p class="story-hero-subtitle">6个操作员 · 32种算法 · 载波与调制 · 包络发生器 —— 理解DX7声音引擎的核心。</p>
+            <div class="scroll-cue"><span>向下阅读</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <article class="story-body">
+        <p class="lead reveal">FM合成的核心概念出奇地简单：用一个振荡器去改变另一个振荡器的频率。但当这个简单的概念被系统化地应用到6个振荡器，32种连接方式中时，它释放出了惊人的音色可能性。</p>
+
+        <h2 class="reveal">操作员（Operator）</h2>
+
+        <p class="reveal">DX7拥有 <strong>6个操作员</strong>（Operator 1-6），每个操作员本质上是一个正弦波振荡器加上一个多段包络发生器（EG）。操作员可以扮演两种角色。</p>
+
+        <div class="stat-bar reveal">
+            <div class="stat-item">
+                <div class="stat-value" style="font-size:1.8rem;">载波</div>
+                <div class="stat-label">Carrier — 你听到的声音</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" style="font-size:1.8rem;">调制器</div>
+                <div class="stat-label">Modulator — 改变载波的频率</div>
+            </div>
+        </div>
+
+        <p class="reveal"><strong>载波</strong>（Carrier）是你实际听到的振荡器。
+            它的频率决定了音高。<strong>调制器</strong>（Modulator）不直接发声，而是改变载波的频率，从而创造出新的泛音结构。</p>
+
+        <h2 class="reveal">32种算法（Algorithms）</h2>
+
+        <p class="reveal">DX7预定义了 <strong>32种算法</strong>，每种算法规定了6个操作员之间的连接方式 —— 谁是载波，谁是调制器，谁调制谁。</p>
+    </article>
+
+    <!-- ALGORITHM DIAGRAMS -->
+    <div class="story-wide">
+        <div class="algo-box reveal">
+            <h3>关键算法示例</h3>
+            <div class="algo-code">
+                算法 1: [6]→[5]→[4]→[3]→[2]→[1]→OUT - 串联链：最复杂的泛音。
+                算法 5: [6]→[5]→OUT [4]→[3]→OUT [2]→[1]→OUT - 三独立音色(E.Piano 1!)
+                算法 7: [6]→[5]→[4]→OUT [3]→[2]→[1]→OUT - 两条对称音链。
+                算法 16: [6]→[5]→[4]→[3]→[2]→[1]→OUT - 带反馈(Bass 1!)
+                算法 32: [6][5][4][3][2][1]→ALL OUT - 全载波：纯加法合成。
+            </div>
+        </div>
+    </div>
+
+    <article class="story-body">
+
+        <p class="reveal">算法的选择是音色设计的第一步。例如：</p>
+
+        <p class="reveal">- <strong>算法1</strong>（全串联）：6个操作员首尾相连，产生极其复杂的泛音，适合金属、铃铛类音色<br>
+            - <strong>算法5</strong>（三塔）：三组独立的载波-调制器对，E.Piano 1和Tubular Bells都使用此算法<br>
+            - <strong>算法32</strong>（全并联）：所有6个操作员都是载波，等效于6个正弦波的纯加法合成</p>
+
+        <h2 class="reveal">频率比（Frequency Ratio）</h2>
+
+        <p class="reveal">每个操作员的频率可以设为基频的整数倍或非整数倍数。<strong>整数</strong>（如1:2,
+            1:3）产生谐波泛音，声音和谐、乐器化。 <strong>非整数比</strong>（如1:1.41, 1:3.14）产生非谐波泛音，声音金属化、铃铛化。</p>
+        <div class="quote reveal">
+            <p>"DX7的铃铛音色之所以如此独特，关键在于非整数频率比，这是模拟合成器几乎不可能实现的。"</p>
+            <div class="quote-author">- FM合成技术白皮书</div>
+        </div>
+
+        <h2 class="reveal">包络发生器（Envelope Generator）</h2>
+
+        <p class="reveal">每个操作员都有自己的 <strong>8段包络</strong>（4个速率 + 4个电平）。包络控制操作员的音量随时间的变化。当应用于调制器时，包络实际上控制了泛音内容随时间的变化 。
+            这让DX7的音色具有极其丰富的动态变化。</p>
+
+        <p class="reveal">例如E.Piano 1中，调制器的包络设计，快速起音后迅速衰减，这模拟了真实电钢琴击弦片（tine）的行为：起音时泛音丰富明亮，然后迅速归于柔和。</p>
+
+        <h2 class="reveal">力度灵敏度（Velocity Sensitivity）</h2>
+
+        <p class="reveal">DX7革命性的特性之一是力度灵敏度。每个操作员的调制深度可以响应键盘力度（0-7级），使得弹得越用力，泛音越丰富，声音越明亮。这赋予了DX7类似原声乐器的表现力。</p>
+
+        <h2 class="reveal">核心芯片</h2>
+
+        <div class="stat-bar reveal">
+            <div class="stat-item">
+                <div class="stat-value" style="font-size:1.4rem;">YM21280</div>
+                <div class="stat-label">OPS - 音调发生器</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" style="font-size:1.4rem;">YM21290</div>
+                <div class="stat-label">EGS - 包络发生器</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" style="font-size:1.4rem;">HD63B03RP</div>
+                <div class="stat-label">CPU - 系统控制</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" style="font-size:1.4rem;">DAC</div>
+                <div class="stat-label">12位数模转换</div>
+            </div>
+        </div>
+
+        <p class="reveal">OPS芯片以时分复用的方式同时生成96个操作员（16复音 ×
+            6操作员），频率精度达?.01Hz级别。EGS芯片管理96个独立的多段包络。两颗芯片协同工作，将原本需要大型计算机的运算浓缩到指尖。</p>
+
+    </article>
+
+    <a href="legacy.html" class="next-story">
+        <div class="next-label">继续阅读</div>
+        <div class="next-title">DX7的不朽遗</div>
+        <div class="next-arrow">→</div>
+    </a>
+
+    <footer class="site-footer">
+        <div class="footer-brand">YAMAHA <span>DX7</span> UNIVERSE</div>
+        <p>致敬改变音乐历史的传奇合成器 · 2026</p>
+    </footer>
+
+    <script src="../shared.js"></script>
+</body>
+
+</html>

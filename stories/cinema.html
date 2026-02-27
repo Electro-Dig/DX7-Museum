@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>影视配乐中的DX7 DX7 Universe</title>
+    <meta name="description" content="从Twin Peaks到Top Gun，DX7在电影电视和游戏配乐中的不朽印记">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="story.css">
+</head>
+
+<body>
+    <nav class="topbar">
+        <a href="../index.html" class="topbar-back">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+            </svg>
+            返回首页
+        </a>
+        <div class="topbar-logo">YAMAHA <span class="badge">DX7</span></div>
+        <button class="theme-switcher" id="themeSwitcher"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg></button>
+    </nav>
+
+    <section class="story-hero">
+        <div class="story-hero-bg">
+            <img src="../images/dx7-closeup.png" alt="DX7合成器" class="hero-visual">
+        </div>
+        <div class="story-hero-overlay"></div>
+        <div class="story-hero-content">
+            <div class="story-hero-badge">The Cinema · Screen & Sound</div>
+            <h1 class="story-hero-title">银幕之声</h1>
+            <p class="story-hero-subtitle">从大卫·林奇的梦境到托尼·斯科特的天空，DX7的声音塑造了80年代影视的听觉记忆。</p>
+            <div class="scroll-cue"><span>向下阅读</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <article class="story-body">
+        <p class="lead reveal">DX7不仅征服了流行音乐排行榜，还深入了好莱坞电影配乐和电视剧音乐。从Twin Peaks到Miami Vice，DX7的声音为银幕故事增添了不可替代的氛围。</p>
+
+        <h2 class="reveal">Twin Peaks：定义梦幻的E.Piano</h2>
+        <p class="reveal">Angelo Badalamenti用DX7的E.Piano 1预设配合TX7音源模块，为David
+            Lynch创造了那种令人不安又美丽的氛围。Lynch坐在Badalamenti身边，用言语描述自己想象的场景，Badalamenti即兴演奏DX7来响应。这可能是E.Piano 1最著名的银幕应用。</p>
+
+        <h2 class="reveal">Top Gun：天空的声音</h2>
+        <p class="reveal">Berlin的Take My Breath Away使用了DX7 Bass 2预设构建低频基础。Kenny Loggins的Danger Zone使用了Bass
+            1的打击变体。电影原声带在Billboard专辑榜冠军位置停留多周。</p>
+
+        <h2 class="reveal">更多银幕经典</h2>
+    </article>
+
+    <div class="story-wide">
+        <div class="film-grid reveal" id="filmGrid"></div>
+    </div>
+
+    <article class="story-body">
+        <h2 class="reveal">🎮 电子游戏中的FM</h2>
+
+        <p class="reveal">DX7的影响甚至延伸到了电子游戏。Sega Genesis的<strong>YM2612</strong> FM合成芯片本质上是DX7技术的简化版，同样的Yamaha
+            FM技术，从录音室走入客厅。</p>
+
+        <p class="reveal">Sonic the Hedgehog、Streets of Rage等游戏的声音，都是便携版的DX7"。而任天堂N64的Dire, Dire Docks也使用了类似DX7
+            E.Piano的FM合成音色。</p>
+
+        <div class="quote reveal">
+            <p>"每当你在老式Sega游戏中听到那些独特的声音效果，你实际上听到的是简化版的DX7技术。</p>
+            <div class="quote-author">- Retro Game Audio Archive</div>
+        </div>
+    </article>
+
+    <a href="technology.html" class="next-story">
+        <div class="next-label">继续阅读</div>
+        <div class="next-title">FM合成的技术奥秘</div>
+        <div class="next-arrow">→</div>
+    </a>
+
+    <footer class="site-footer">
+        <div class="footer-brand">YAMAHA <span>DX7</span> UNIVERSE</div>
+        <p>致敬改变音乐历史的传奇合成器 · 2026</p>
+    </footer>
+
+    <script src="../shared.js"></script>
+    <script>
+        const films = [
+            { title: "Twin Peaks", year: "1990", composer: "Angelo Badalamenti", patch: "DX7 + TX7，E.Piano 1 定义了全剧梦幻氛围。" },
+            { title: "Top Gun (壮志凌云)", year: "1986", composer: "多位艺术家", patch: "Take My Breath Away用Bass 2, Danger Zone用Bass 1" },
+            { title: "Ghostbusters", year: "1984", composer: "Elmer Bernstein", patch: "配乐中使用多台DX7合成管弦乐效果。" },
+            { title: "Dirty Dancing", year: "1987", composer: "Eric Carmen", patch: "Hungry Eyes的前奏和副歌使用DX7铃铛音色" },
+            { title: "Miami Vice", year: "1984-89", composer: "Jan Hammer", patch: "DX7是该剧标志性合成器配乐的核心。" },
+            { title: "Beverly Hills Cop", year: "1984", composer: "Harold Faltermeyer", patch: "Axel F主题曲的电子配乐核心" },
+            { title: "Super Mario 64", year: "1996", composer: "近藤浩治", patch: "Dire, Dire Docks使用FM E.Piano音色" },
+            { title: "SEGA Genesis Games", year: "1989+", composer: "多位作曲家", patch: "YM2612芯片是DX7 FM技术的简化版" }
+        ];
+        document.getElementById('filmGrid').innerHTML = films.map(f => `
+      <div class="film-card">
+        <div class="film-year">${f.year}</div>
+        <div class="film-title">${f.title}</div>
+        <div class="film-composer">${f.composer}</div>
+        <div class="film-patch">${f.patch}</div>
+      </div>
+    `).join('');
+    </script>
+</body>
+
+</html>

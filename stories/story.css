@@ -1,0 +1,684 @@
+/* ============================================
+   DX7 UNIVERSE — STORY PAGE STYLES
+   ============================================ */
+
+/* Story pages have a reading-focused layout */
+
+/* Smooth fade-in for the story hero text */
+.story-hero-badge {
+    opacity: 0;
+    animation: fadeIn 0.8s 0.3s ease forwards;
+}
+
+.story-hero-title {
+    opacity: 0;
+    animation: fadeIn 0.8s 0.5s ease forwards;
+}
+
+.story-hero-subtitle {
+    opacity: 0;
+    animation: fadeIn 0.8s 0.7s ease forwards;
+}
+
+.story-hero .scroll-cue {
+    opacity: 0;
+    animation: fadeIn 0.8s 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Drop cap for first paragraph */
+.story-body .lead::first-letter {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 800;
+    float: left;
+    line-height: 1;
+    margin-right: 8px;
+    margin-top: 4px;
+    color: var(--accent-green);
+}
+
+/* === Timeline Block === */
+.story-timeline {
+    position: relative;
+    padding: 60px 0;
+    margin: 60px 0;
+}
+
+.story-timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--accent-green), var(--accent-green), transparent);
+    transform: translateX(-50%);
+}
+
+.tl-item {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    margin-bottom: 60px;
+    align-items: center;
+}
+
+.tl-item:nth-child(odd) .tl-content {
+    text-align: right;
+    padding-right: 32px;
+}
+
+.tl-item:nth-child(odd) .tl-year {
+    padding-left: 32px;
+}
+
+.tl-item:nth-child(even) .tl-content {
+    grid-column: 3;
+    padding-left: 32px;
+}
+
+.tl-item:nth-child(even) .tl-year {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+    padding-right: 32px;
+}
+
+.tl-dot-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.tl-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 2px solid var(--accent-green);
+    z-index: 2;
+}
+
+.tl-dot.major {
+    width: 20px;
+    height: 20px;
+    background: var(--accent-green);
+    box-shadow: 0 0 16px var(--accent-green-glow);
+}
+
+.tl-year-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent-green);
+}
+
+.tl-content h4 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.tl-content p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* === Patch Cards (for sounds story) === */
+.patches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    margin: 40px 0;
+}
+
+.patch-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 32px;
+    transition: all 0.4s var(--ease-out-expo);
+    position: relative;
+    overflow: hidden;
+}
+
+.patch-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--grad-green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-out-expo);
+}
+
+.patch-card:hover::before {
+    transform: scaleX(1);
+}
+
+.patch-card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-4px);
+}
+
+.patch-preset {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--accent-green);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.patch-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.patch-algo {
+    display: inline-block;
+    background: var(--accent-green-dim);
+    color: var(--accent-green);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.patch-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.patch-songs {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 14px;
+    font-size: 0.78rem;
+    color: var(--text-light);
+}
+
+.patch-songs strong {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+/* === Sound Demo (for sounds story) === */
+.sound-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 40px 0;
+}
+
+.sound-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.35s var(--ease-out-expo);
+    position: relative;
+    overflow: hidden;
+}
+
+.sound-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: var(--sample-color, var(--accent-green));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.sound-card:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.sound-card .sc-wave {
+    margin-bottom: 12px;
+}
+
+.sound-card .sc-name {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.sound-card .sc-cat {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* === Music Grid (for music story) === */
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 40px 0;
+}
+
+.music-card {
+    background: var(--bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: all 0.4s var(--ease-out-expo);
+    cursor: pointer;
+}
+
+.music-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.music-cover {
+    aspect-ratio: 1;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg-surface);
+}
+
+.music-cover .cover-bg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-cover .track-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent-green);
+    opacity: 0.3;
+}
+
+.spotify-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all 0.3s;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+}
+
+.music-card:hover .spotify-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.music-info {
+    padding: 14px 16px;
+}
+
+.music-title {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.music-artist {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.music-year {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+}
+
+.music-patch {
+    display: inline-block;
+    font-size: 0.58rem;
+    color: var(--accent-green);
+    background: var(--accent-green-dim);
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.5px;
+}
+
+/* Category tabs */
+.cat-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.cat-tab {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.cat-tab.active,
+.cat-tab:hover {
+    background: var(--accent-green-dim);
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+}
+
+/* === Artist Cards (for artists story) === */
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    margin: 40px 0;
+}
+
+.artist-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: all 0.4s var(--ease-out-expo);
+}
+
+.artist-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.artist-header {
+    width: 100%;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.artist-initial {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 4rem;
+    color: var(--accent-green);
+    opacity: 0.15;
+}
+
+.artist-body {
+    padding: 24px;
+}
+
+.artist-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.artist-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.artist-songs {
+    font-size: 0.72rem;
+    color: var(--accent-green);
+    font-family: var(--font-mono);
+}
+
+/* === Film Cards (for cinema story) === */
+.film-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    margin: 40px 0;
+}
+
+.film-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: all 0.4s var(--ease-out-expo);
+}
+
+.film-card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-3px);
+}
+
+.film-year {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--accent-gold);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.film-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.film-composer {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.film-patch {
+    font-size: 0.78rem;
+    color: var(--accent-green);
+    line-height: 1.5;
+}
+
+/* === Spotify Modal === */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(12px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-box {
+    width: 90%;
+    max-width: 480px;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* === Algo Diagram (for technology story) === */
+.algo-box {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    margin: 40px 0;
+}
+
+.algo-box h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.algo-code {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 2;
+    color: var(--accent-green);
+    white-space: pre;
+    overflow-x: auto;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+}
+
+/* === Family List (for legacy story) === */
+.family-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 40px 0;
+}
+
+.family-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 24px;
+    padding: 24px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    align-items: start;
+    transition: all 0.3s;
+}
+
+.family-item:hover {
+    border-color: var(--accent-green);
+    background: var(--bg-card-hover);
+}
+
+.family-yr {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent-green);
+}
+
+.family-nm {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.family-ds {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* === Responsive === */
+@media (max-width: 1024px) {
+    .patches-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .story-timeline::before {
+        left: 20px;
+    }
+
+    .tl-item {
+        grid-template-columns: 50px 1fr;
+    }
+
+    .tl-item:nth-child(odd) .tl-content,
+    .tl-item:nth-child(even) .tl-content {
+        text-align: left;
+        padding: 0 0 0 20px;
+        grid-column: 2;
+    }
+
+    .tl-item:nth-child(odd) .tl-year,
+    .tl-item:nth-child(even) .tl-year {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .patches-grid,
+    .artist-grid,
+    .film-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sound-demo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .music-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .family-item {
+        grid-template-columns: 80px 1fr;
+    }
+}

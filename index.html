@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DX7 Universe — 探索改变音乐的传奇合成器</title>
+    <meta name="description" content="YAMAHA DX7 完全指南：历史、音色、音乐、艺术家与技术。一台合成器，定义了整个80年代的声音。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="hub.css">
+</head>
+
+<body>
+
+    <!-- Topbar -->
+    <nav class="topbar" id="topbar">
+        <div class="topbar-logo">YAMAHA <span class="badge">DX7</span></div>
+        <div class="topbar-nav">
+            <a href="#stories">专题</a>
+            <a href="#explore">探索</a>
+            <a href="#sounds">聆听</a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hub-hero" id="top">
+        <canvas id="waveCanvas"></canvas>
+        <div class="hub-hero-overlay"></div>
+        <div class="hub-hero-content">
+            <div class="hub-hero-eyebrow">YAMAHA · 1983 · FM SYNTHESIS</div>
+            <h1 class="hub-hero-title">THE SOUND<br>THAT CHANGED<br><span>EVERYTHING</span></h1>
+            <p class="hub-hero-desc">一台合成器，定义了整个80年代的声音。<br>从 Billboard 冠军到好莱坞配乐，从 Brian Eno 到 Michael Jackson。</p>
+            <div class="hub-hero-stats">
+                <div class="hs"><span class="hs-num">200K+</span><span class="hs-label">总销量</span></div>
+                <div class="hs"><span class="hs-num">40%</span><span class="hs-label">1986 Billboard #1</span></div>
+                <div class="hs"><span class="hs-num">$1,995</span><span class="hs-label">发售价格</span></div>
+            </div>
+        </div>
+        <div class="hub-hero-scroll">
+            <span>探索故事</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 1: 选择你的探索之路 (Pick Your Adventure) ===== -->
+    <section class="hub-section" id="adventure">
+        <div class="hub-section-inner">
+            <div class="section-header reveal">
+                <h2 class="section-eyebrow">选择你的探索之路</h2>
+                <p class="section-subtitle">DX7 的世界，由你决定从何处开始</p>
+            </div>
+            <div class="adventure-grid reveal reveal-delay-1">
+                <a href="stories/birth.html" class="adventure-card" style="--card-accent: #4ecdc4">
+                    <div class="adv-num">01</div>
+                    <div class="adv-icon">🔬</div>
+                    <h3>技术爱好者</h3>
+                    <p>从FM合成的发明到DX7的电路设计</p>
+                </a>
+                <a href="stories/music.html" class="adventure-card" style="--card-accent: #ff6b6b">
+                    <div class="adv-num">02</div>
+                    <div class="adv-icon">🎵</div>
+                    <h3>音乐发烧友</h3>
+                    <p>30首经典歌曲与Spotify在线试听</p>
+                </a>
+                <a href="stories/sounds.html" class="adventure-card" style="--card-accent: #00ff41">
+                    <div class="adv-num">03</div>
+                    <div class="adv-icon">🔊</div>
+                    <h3>音色探索者</h3>
+                    <p>经典预设解析与真实音色试听</p>
+                </a>
+                <a href="stories/legacy.html" class="adventure-card" style="--card-accent: #a78bfa">
+                    <div class="adv-num">04</div>
+                    <div class="adv-icon">💡</div>
+                    <h3>初次了解</h3>
+                    <p>DX7入门指南与当代影响</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 2: The Story Begins ===== -->
+    <section class="hub-section hub-section-dark" id="stories">
+        <div class="hub-section-inner">
+            <div class="section-header reveal">
+                <p class="section-quote-intro">1967年，斯坦福大学实验室……</p>
+                <h2 class="section-headline">一个偶然的发现<br>改变了音乐的一切</h2>
+            </div>
+            <div class="card-grid reveal reveal-delay-1">
+                <a href="stories/birth.html" class="story-card">
+                    <div class="card-cover">
+                        <img src="images/stanford-lab.png" alt="60年代斯坦福计算机实验室" class="card-visual">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-tag">Chapter 01</div>
+                        <div class="card-title">FM合成的诞生</div>
+                        <div class="card-desc">John Chowning 在斯坦福大学发现 FM 合成 → Yamaha 获得授权 → 10年商业化之路</div>
+                    </div>
+                </a>
+                <a href="stories/revolution.html" class="story-card">
+                    <div class="card-cover">
+                        <img src="images/dx7-closeup.png" alt="DX7合成器特写" class="card-visual">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-tag">Chapter 02</div>
+                        <div class="card-title">$1,995 的革命</div>
+                        <div class="card-desc">一台合成器如何以亲民的价格颠覆了整个音乐界，三年内卖出20万台</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 3: The Sounds ===== -->
+    <section class="hub-section" id="sounds">
+        <div class="hub-section-inner">
+            <div class="section-header reveal">
+                <p class="section-quote-intro">那些你听了无数遍的声音……</p>
+                <h2 class="section-headline">定义时代的音色</h2>
+            </div>
+            <div class="card-grid reveal reveal-delay-1">
+                <a href="stories/sounds.html" class="story-card">
+                    <div class="card-cover">
+                        <img src="images/fm-waves.png" alt="FM合成波形" class="card-visual">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-tag">经典音色</div>
+                        <div class="card-title">E.Piano · Bass · Bells — 深度解析</div>
+                        <div class="card-desc">三大经典音色的算法结构详解，搭配真实音色在线试听</div>
+                    </div>
+                </a>
+                <a href="stories/music.html" class="story-card">
+                    <div class="card-cover">
+                        <img src="images/studio-80s.png" alt="80年代录音棚" class="card-visual">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-tag">30首经典</div>
+                        <div class="card-title">DX7 定义的流行音乐</div>
+                        <div class="card-desc">从 Take On Me 到 Billie Jean，每首歌曲都能在 Spotify 直接试听</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 4: The People ===== -->
+    <section class="hub-section hub-section-dark" id="explore">
+        <div class="hub-section-inner">
+            <div class="section-header reveal">
+                <p class="section-quote-intro">从天才工程师到超级巨星……</p>
+                <h2 class="section-headline">创造传奇的人们</h2>
+            </div>
+            <div class="card-grid card-grid-3 reveal reveal-delay-1">
+                <a href="stories/artists.html" class="story-card">
+                    <div class="card-cover">
+                        <img src="images/studio-80s.png" alt="80年代录音棚" class="card-visual">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-tag">艺术家</div>
+                        <div class="card-title">传奇艺术家们</div>
+                        <div class="card-desc">Brian Eno · 坂本龍一 · Michael Jackson · Prince</div>
+                    </div>
+                </a>
+                <a href="stories/cinema.html" class="story-card">
+                    <div class="card-cover">
+                        <img src="images/dx7-closeup.png" alt="DX7合成器" class="card-visual">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-tag">银幕之声</div>
+                        <div class="card-title">影视配乐中的DX7</div>
+                        <div class="card-desc">Twin Peaks · Top Gun · Miami Vice · SEGA Genesis</div>
+                    </div>
+                </a>
+                <a href="stories/technology.html" class="story-card">
+                    <div class="card-cover">
+                        <div class="card-visual visual-gradient pattern-grid" style="background: var(--grad-hero-tech)">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-tag">技术解析</div>
+                        <div class="card-title">FM合成的奥秘</div>
+                        <div class="card-desc">6个操作员 · 32种算法 · 载波与调制 · 包络发生器</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 5: The Legacy ===== -->
+    <section class="hub-section">
+        <div class="hub-section-inner">
+            <div class="section-header reveal">
+                <p class="section-quote-intro">它从未真正消失……</p>
+                <h2 class="section-headline">DX7的不朽遗产</h2>
+            </div>
+            <div class="card-grid reveal reveal-delay-1">
+                <a href="stories/legacy.html" class="story-card story-card-wide">
+                    <div class="card-cover">
+                        <div class="card-visual visual-gradient pattern-wave"
+                            style="background: var(--grad-hero-legacy)"></div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-tag">当代遗产</div>
+                        <div class="card-title">从 Synthwave 到软件模拟器 — FM合成的全面复兴</div>
+                        <div class="card-desc">Synthwave · Lo-Fi Hip Hop · Vaporwave · Dexed · Arturia DX7 V · 产品家族
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 6: YouTube Videos ===== -->
+    <section class="hub-section hub-section-dark" id="videos">
+        <div class="hub-section-inner">
+            <div class="section-header reveal">
+                <h2 class="section-headline" style="font-size:2rem;">📺 精选视频</h2>
+                <p class="section-subtitle">YouTube 上最受欢迎的 DX7 纪录片、教程和演示</p>
+            </div>
+            <div class="video-grid reveal reveal-delay-1" id="youtubeGrid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-brand">YAMAHA <span>DX7</span> UNIVERSE</div>
+        <p>致敬改变音乐历史的传奇合成器<br>本站内容仅供教育与研究用途 · 2026</p>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="hub.js"></script>
+</body>
+
+</html>
